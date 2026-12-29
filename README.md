@@ -1,2 +1,1 @@
-# smart-capture-pro
-Smart Capture Pro - Jetpack Compose Android screenshot &amp; target-specific scrolling capture app with auto-segregated folders
+# Smart Capture Pro\n\nJetpack Compose Android screenshot & target-specific scrolling capture app with auto-segregated folders (`Pictures/Screenshots/<AppName>/`).\n
