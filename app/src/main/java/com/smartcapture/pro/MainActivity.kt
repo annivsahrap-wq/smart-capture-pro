@@ -4,7 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
+import android.graphics.Color as AndroidColor
 import android.graphics.Paint
 import android.os.Build
 import android.os.Bundle
@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,10 +55,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun SmartCaptureProApp() {
     val brightScheme = lightColorScheme(
-        primary = androidx.compose.ui.graphics.Color(0xFF1DA1F2),
-        secondary = androidx.compose.ui.graphics.Color(0xFFF76923),
-        background = androidx.compose.ui.graphics.Color(0xFFF3F6FB),
-        surface = androidx.compose.ui.graphics.Color(0xFFFFFFFF)
+        primary = Color(0xFF1DA1F2),
+        secondary = Color(0xFFF76923),
+        background = Color(0xFFF3F6FB),
+        surface = Color(0xFFFFFFFF)
     )
 
     val context = LocalContext.current
@@ -66,7 +67,7 @@ fun SmartCaptureProApp() {
     var selectedPane by remember { mutableStateOf("Conversation Pane") }
     var showFloatingPopup by remember { mutableStateOf(true) }
     var pickerMode by remember { mutableStateOf(false) }
-    var statusMessage by remember { mutableStateOf("Ready — Swipe 3 fingers or tap Simulate") }
+    var statusMessage by remember { mutableStateOf("Ready - Swipe 3 fingers or tap Simulate") }
     val history = remember { mutableStateListOf<CaptureRecord>() }
 
     MaterialTheme(colorScheme = brightScheme) {
@@ -113,7 +114,7 @@ fun SmartCaptureProApp() {
                 }
 
                 Card(
-                    shape = RoundedCornerShape(18px.dp),
+                    shape = RoundedCornerShape(18.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -163,8 +164,8 @@ fun SmartCaptureProApp() {
                                 .background(
                                     Brush.horizontalGradient(
                                         listOf(
-                                            androidx.compose.ui.graphics.Color(0xFFFFFFFF),
-                                            androidx.compose.ui.graphics.Color(0xFFEAF4FF)
+                                            Color(0xFFFFFFFF),
+                                            Color(0xFFEAF4FF)
                                         )
                                     )
                                 )
@@ -246,9 +247,9 @@ private fun saveSegregatedScreenshot(
 
     val bitmap = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    canvas.drawColor(Color.WHITE)
+    canvas.drawColor(AndroidColor.WHITE)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#0F172A")
+        color = AndroidColor.parseColor("#0F172A")
         textSize = 42f
     }
     canvas.drawText("Smart Capture Pro", 60f, 120f, paint)
